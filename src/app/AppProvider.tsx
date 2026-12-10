@@ -1,11 +1,10 @@
-
 import {
   createContext,
   useContext,
   useEffect,
   useReducer,
   type Dispatch,
-  type ReactNode
+  type ReactNode,
 } from 'react';
 
 import { appReducer, type AppAction } from './reducer';
@@ -35,9 +34,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [state]);
 
   return (
-    <AppContext.Provider value={{ state, dispatch }}>
-      {children}
-    </AppContext.Provider>
+    <AppContext.Provider value={{ state, dispatch }}>{children}</AppContext.Provider>
   );
 }
 

@@ -1,4 +1,3 @@
-
 export function normalizeMathInput(expression: string): string {
   return expression
     .trim()

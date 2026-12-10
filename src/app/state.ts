@@ -1,4 +1,3 @@
-
 export interface AppState {
   theme: 'dark' | 'light';
   accentColor: string;
@@ -10,5 +9,5 @@ export const initialAppState: AppState = {
   theme: 'dark',
   accentColor: '#64b5f6',
   panelWidth: 280,
-  sidebarVisible: true
+  sidebarVisible: true,
 };

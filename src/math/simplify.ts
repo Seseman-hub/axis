@@ -1,4 +1,3 @@
-
 import { all, create } from 'mathjs';
 
 const math = create(all);
@@ -17,14 +16,14 @@ export function simplifyExpression(expression: string): SymbolicResult {
     return {
       input: expression,
       output: result.toString(),
-      isValid: true
+      isValid: true,
     };
   } catch (error) {
     return {
       input: expression,
       output: '',
       isValid: false,
-      error: error instanceof Error ? error.message : 'Simplification failed.'
+      error: error instanceof Error ? error.message : 'Simplification failed.',
     };
   }
 }

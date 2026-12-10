@@ -1,4 +1,3 @@
-
 import { all, create } from 'mathjs';
 
 const math = create(all);
@@ -11,9 +10,7 @@ export interface ExpressionAnalysis {
   error?: string;
 }
 
-export function analyzeExpression(
-  expression: string
-): ExpressionAnalysis {
+export function analyzeExpression(expression: string): ExpressionAnalysis {
   try {
     const node = math.parse(expression);
     const symbols = new Set<string>();
@@ -24,7 +21,7 @@ export function analyzeExpression(
 
         if (
           !['pi', 'e', 'tau', 'phi'].includes(symbol) &&
-          !math[ symbol as keyof typeof math ]
+          !math[symbol as keyof typeof math]
         ) {
           symbols.add(symbol);
         }
@@ -35,7 +32,7 @@ export function analyzeExpression(
       expression,
       simplified: math.simplify(node).toString(),
       symbols: [...symbols].sort(),
-      isValid: true
+      isValid: true,
     };
   } catch (error) {
     return {
@@ -43,7 +40,7 @@ export function analyzeExpression(
       simplified: '',
       symbols: [],
       isValid: false,
-      error: error instanceof Error ? error.message : 'Analysis failed.'
+      error: error instanceof Error ? error.message : 'Analysis failed.',
     };
   }
 }

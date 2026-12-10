@@ -1,11 +1,7 @@
-
 export { evaluateExpression } from './engine';
 export type { EvaluationResult } from './engine';
 
-export {
-  createEnvironment,
-  defaultEnvironment
-} from './environment';
+export { createEnvironment, defaultEnvironment } from './environment';
 
 export type { MathEnvironment } from './environment';
 

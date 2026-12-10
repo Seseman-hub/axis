@@ -1,4 +1,3 @@
-
 import { all, create } from 'mathjs';
 
 const math = create(all);
@@ -13,13 +12,12 @@ export function approximateLimit(
   expression: string,
   variable: string,
   point: number,
-  direction: 'left' | 'right' | 'both' = 'both'
+  direction: 'left' | 'right' | 'both' = 'both',
 ): LimitResult {
   try {
     const compiled = math.compile(expression);
 
-    const evaluate = (x: number) =>
-      compiled.evaluate({ [variable]: x });
+    const evaluate = (x: number) => compiled.evaluate({ [variable]: x });
 
     const sample = (side: number) => {
       let previous: number | undefined;
@@ -32,10 +30,7 @@ export function approximateLimit(
           throw new Error('Limit could not be evaluated.');
         }
 
-        if (
-          previous !== undefined &&
-          Math.abs(current - previous) < 1e-8
-        ) {
+        if (previous !== undefined && Math.abs(current - previous) < 1e-8) {
           return current;
         }
 
@@ -52,23 +47,19 @@ export function approximateLimit(
     const left = direction !== 'right' ? sample(-1) : undefined;
     const right = direction !== 'left' ? sample(1) : undefined;
 
-    if (
-      left !== undefined &&
-      right !== undefined &&
-      Math.abs(left - right) > 1e-6
-    ) {
+    if (left !== undefined && right !== undefined && Math.abs(left - right) > 1e-6) {
       throw new Error('The two-sided limit may not exist.');
     }
 
     return {
       value: left ?? right!,
-      isValid: true
+      isValid: true,
     };
   } catch (error) {
     return {
       value: 0,
       isValid: false,
-      error: error instanceof Error ? error.message : 'Limit estimation failed.'
+      error: error instanceof Error ? error.message : 'Limit estimation failed.',
     };
   }
 }

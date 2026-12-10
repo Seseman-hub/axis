@@ -1,14 +1,7 @@
 import { useApp } from './app/AppProvider';
 import { ExpressionWorkspace } from './interface/ExpressionWorkspace';
 
-const accentColors = [
-  '#64b5f6',
-  '#a78bfa',
-  '#34d399',
-  '#fbbf24',
-  '#fb7185',
-  '#22d3ee'
-];
+const accentColors = ['#64b5f6', '#a78bfa', '#34d399', '#fbbf24', '#fb7185', '#22d3ee'];
 
 function App() {
   const { state, dispatch } = useApp();
@@ -17,19 +10,18 @@ function App() {
     <div
       className="axis-app"
       data-theme={state.theme}
-      style={{
-        '--axis-accent': state.accentColor,
-        '--axis-panel-width': `${state.panelWidth}px`
-      } as React.CSSProperties}
+      style={
+        {
+          '--axis-accent': state.accentColor,
+          '--axis-panel-width': `${state.panelWidth}px`,
+        } as React.CSSProperties
+      }
     >
       <header className="axis-header">
         <div className="axis-brand">AXIS</div>
 
         <div className="axis-toolbar">
-          <button
-            type="button"
-            onClick={() => dispatch({ type: 'TOGGLE_SIDEBAR' })}
-          >
+          <button type="button" onClick={() => dispatch({ type: 'TOGGLE_SIDEBAR' })}>
             {state.sidebarVisible ? 'Hide panel' : 'Show panel'}
           </button>
 
@@ -38,7 +30,7 @@ function App() {
             onClick={() =>
               dispatch({
                 type: 'SET_THEME',
-                payload: state.theme === 'dark' ? 'light' : 'dark'
+                payload: state.theme === 'dark' ? 'light' : 'dark',
               })
             }
           >
@@ -63,7 +55,7 @@ function App() {
                 onChange={(event) =>
                   dispatch({
                     type: 'SET_PANEL_WIDTH',
-                    payload: Number(event.target.value)
+                    payload: Number(event.target.value),
                   })
                 }
               />
@@ -82,7 +74,7 @@ function App() {
                     onClick={() =>
                       dispatch({
                         type: 'SET_ACCENT_COLOR',
-                        payload: color
+                        payload: color,
                       })
                     }
                   />

@@ -1,4 +1,3 @@
-
 import { all, create } from 'mathjs';
 
 const math = create(all);
@@ -16,7 +15,7 @@ export function solveEquation(
   lower: number,
   upper: number,
   tolerance = 1e-10,
-  maxIterations = 200
+  maxIterations = 200,
 ): EquationResult {
   try {
     const compiled = math.compile(expression);
@@ -56,7 +55,7 @@ export function solveEquation(
         return {
           root: middle,
           iterations: i,
-          isValid: true
+          isValid: true,
         };
       }
 
@@ -74,7 +73,7 @@ export function solveEquation(
       root: 0,
       iterations: 0,
       isValid: false,
-      error: error instanceof Error ? error.message : 'Equation solving failed.'
+      error: error instanceof Error ? error.message : 'Equation solving failed.',
     };
   }
 }

@@ -1,4 +1,3 @@
-
 import { all, create } from 'mathjs';
 
 const math = create(all);
@@ -15,7 +14,7 @@ export function numericalIntegrate(
   variable: string,
   lower: number,
   upper: number,
-  intervals = 1000
+  intervals = 1000,
 ): IntegrationResult {
   try {
     if (!Number.isFinite(lower) || !Number.isFinite(upper)) {
@@ -48,16 +47,16 @@ export function numericalIntegrate(
     }
 
     return {
-      value: sum * step / 3,
+      value: (sum * step) / 3,
       intervals,
-      isValid: true
+      isValid: true,
     };
   } catch (error) {
     return {
       value: 0,
       intervals,
       isValid: false,
-      error: error instanceof Error ? error.message : 'Integration failed.'
+      error: error instanceof Error ? error.message : 'Integration failed.',
     };
   }
 }

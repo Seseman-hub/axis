@@ -1,4 +1,3 @@
-
 import { all, create, type MathNode } from 'mathjs';
 import { MATH_CONSTANTS } from './constants';
 import { createEnvironment, type MathEnvironment } from './environment';
@@ -19,7 +18,7 @@ export interface EvaluationResult {
 
 export function evaluateExpression(
   expression: string,
-  variables: MathEnvironment = {}
+  variables: MathEnvironment = {},
 ): EvaluationResult {
   const input = normalizeMathInput(expression);
   const validation = validateExpression(input);
@@ -31,7 +30,7 @@ export function evaluateExpression(
       formatted: '',
       isValid: false,
       status: validation.status,
-      error: validation.error
+      error: validation.error,
     };
   }
 
@@ -40,7 +39,7 @@ export function evaluateExpression(
 
     const scope = {
       ...MATH_CONSTANTS,
-      ...createEnvironment(variables)
+      ...createEnvironment(variables),
     };
 
     const result = node.compile().evaluate(scope);
@@ -55,7 +54,7 @@ export function evaluateExpression(
         value: result,
         formatted: formatNumber(result),
         isValid: true,
-        status: 'valid'
+        status: 'valid',
       };
     }
 
@@ -64,7 +63,7 @@ export function evaluateExpression(
       value: String(result),
       formatted: String(result),
       isValid: true,
-      status: 'valid'
+      status: 'valid',
     };
   } catch (error) {
     return {
@@ -73,9 +72,7 @@ export function evaluateExpression(
       formatted: '',
       isValid: false,
       status: 'evaluation-error',
-      error: error instanceof Error
-        ? error.message
-        : 'Unable to evaluate expression.'
+      error: error instanceof Error ? error.message : 'Unable to evaluate expression.',
     };
   }
 }

@@ -1,4 +1,3 @@
-
 import type { AppState } from './state';
 
 export type AppAction =
@@ -7,10 +6,7 @@ export type AppAction =
   | { type: 'SET_PANEL_WIDTH'; payload: number }
   | { type: 'TOGGLE_SIDEBAR' };
 
-export function appReducer(
-  state: AppState,
-  action: AppAction
-): AppState {
+export function appReducer(state: AppState, action: AppAction): AppState {
   switch (action.type) {
     case 'SET_THEME':
       return { ...state, theme: action.payload };

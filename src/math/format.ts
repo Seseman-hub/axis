@@ -1,8 +1,4 @@
-
-export function formatNumber(
-  value: number,
-  precision = 12
-): string {
+export function formatNumber(value: number, precision = 12): string {
   if (Number.isNaN(value)) return 'NaN';
 
   if (!Number.isFinite(value)) {

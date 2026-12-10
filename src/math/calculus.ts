@@ -1,4 +1,3 @@
-
 import { all, create } from 'mathjs';
 
 const math = create(all);
@@ -13,7 +12,7 @@ export interface CalculusResult {
 
 export function differentiateExpression(
   expression: string,
-  variable = 'x'
+  variable = 'x',
 ): CalculusResult {
   try {
     const derivative = math.derivative(expression, variable);
@@ -22,7 +21,7 @@ export function differentiateExpression(
       expression,
       variable,
       result: derivative.toString(),
-      isValid: true
+      isValid: true,
     };
   } catch (error) {
     return {
@@ -30,7 +29,7 @@ export function differentiateExpression(
       variable,
       result: '',
       isValid: false,
-      error: error instanceof Error ? error.message : 'Differentiation failed.'
+      error: error instanceof Error ? error.message : 'Differentiation failed.',
     };
   }
 }

@@ -1,4 +1,3 @@
-
 import { describe, expect, it } from 'vitest';
 import { normalizeMathInput } from './input';
 import { validateExpression } from './validate';

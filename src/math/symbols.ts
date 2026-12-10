@@ -1,4 +1,3 @@
-
 export const BUILT_IN_SYMBOLS = {
   constants: ['pi', 'e', 'tau', 'phi'],
   variables: ['x', 'y', 'z'],
@@ -16,6 +15,6 @@ export const BUILT_IN_SYMBOLS = {
     'exp',
     'floor',
     'ceil',
-    'round'
-  ]
+    'round',
+  ],
 } as const;

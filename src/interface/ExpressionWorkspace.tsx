@@ -1,5 +1,4 @@
-
-import { createElement, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import 'mathlive';
 import { evaluateExpression } from '../math';
 import './ExpressionWorkspace.css';
@@ -31,50 +30,44 @@ function MathField({ value, label, onValueChange }: MathFieldProps) {
     }
   }, [value]);
 
-  return createElement('math-field', {
-    ref: fieldRef,
-    className: 'axis-math-field',
-    'aria-label': label,
-    mathVirtualKeyboardPolicy: 'auto',
-    onInput: () => {
-      const field = fieldRef.current;
-      if (!field) return;
+  return (
+    <math-field
+      ref={fieldRef}
+      className="axis-math-field"
+      aria-label={label}
+      mathVirtualKeyboardPolicy="auto"
+      onInput={() => {
+        const field = fieldRef.current;
+        if (!field) return;
 
-      onValueChange(
-        field.getValue('latex'),
-        field.getValue('ascii-math')
-      );
-    }
-  });
+        onValueChange(field.getValue('latex'), field.getValue('ascii-math'));
+      }}
+    />
+  );
 }
 
 export function ExpressionWorkspace() {
   const [rows, setRows] = useState<ExpressionRow[]>([
-    { id: 1, expression: '2+2', evaluation: '2+2' }
+    { id: 1, expression: '2+2', evaluation: '2+2' },
   ]);
 
   const [nextId, setNextId] = useState(2);
 
   function updateExpression(id: number, latex: string, ascii: string) {
-    setRows(current =>
-      current.map(row =>
-        row.id === id
-          ? { ...row, expression: latex, evaluation: ascii }
-          : row
-      )
+    setRows((current) =>
+      current.map((row) =>
+        row.id === id ? { ...row, expression: latex, evaluation: ascii } : row,
+      ),
     );
   }
 
   function addExpression() {
-    setRows(current => [
-      ...current,
-      { id: nextId, expression: '', evaluation: '' }
-    ]);
-    setNextId(current => current + 1);
+    setRows((current) => [...current, { id: nextId, expression: '', evaluation: '' }]);
+    setNextId((current) => current + 1);
   }
 
   function deleteExpression(id: number) {
-    setRows(current => current.filter(row => row.id !== id));
+    setRows((current) => current.filter((row) => row.id !== id));
   }
 
   return (
@@ -85,11 +78,7 @@ export function ExpressionWorkspace() {
           <p>Enter and evaluate mathematical expressions.</p>
         </div>
 
-        <button
-          className="add-expression"
-          type="button"
-          onClick={addExpression}
-        >
+        <button className="add-expression" type="button" onClick={addExpression}>
           + Add expression
         </button>
       </div>
@@ -116,15 +105,13 @@ export function ExpressionWorkspace() {
               <MathField
                 value={row.expression}
                 label={`Mathematical expression ${index + 1}`}
-                onValueChange={(latex, ascii) =>
-                  updateExpression(row.id, latex, ascii)
-                }
+                onValueChange={(latex, ascii) => updateExpression(row.id, latex, ascii)}
               />
 
               <div className="expression-result">
                 {result?.isValid
                   ? `= ${result.formatted}`
-                  : result?.error ?? 'Enter an expression'}
+                  : (result?.error ?? 'Enter an expression')}
               </div>
             </article>
           );

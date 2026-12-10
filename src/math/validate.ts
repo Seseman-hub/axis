@@ -1,14 +1,9 @@
-
 import { all, create } from 'mathjs';
 import { normalizeMathInput } from './input';
 
 const math = create(all);
 
-export type ValidationStatus =
-  | 'empty'
-  | 'incomplete'
-  | 'valid'
-  | 'invalid';
+export type ValidationStatus = 'empty' | 'incomplete' | 'valid' | 'invalid';
 
 export interface ValidationResult {
   isValid: boolean;
@@ -20,7 +15,7 @@ function hasUnclosedGrouping(expression: string): boolean {
   const pairs: Record<string, string> = {
     ')': '(',
     ']': '[',
-    '}': '{'
+    '}': '{',
   };
 
   const stack: string[] = [];
@@ -47,16 +42,14 @@ function looksIncomplete(expression: string): boolean {
   return /[+\-*/^,(]$/.test(input);
 }
 
-export function validateExpression(
-  expression: string
-): ValidationResult {
+export function validateExpression(expression: string): ValidationResult {
   const input = normalizeMathInput(expression);
 
   if (!input) {
     return {
       isValid: false,
       status: 'empty',
-      error: 'Enter a mathematical expression.'
+      error: 'Enter a mathematical expression.',
     };
   }
 
@@ -65,7 +58,7 @@ export function validateExpression(
 
     return {
       isValid: true,
-      status: 'valid'
+      status: 'valid',
     };
   } catch (error) {
     const incomplete = looksIncomplete(input);
@@ -77,7 +70,7 @@ export function validateExpression(
         ? 'Expression is incomplete.'
         : error instanceof Error
           ? error.message
-          : 'Invalid mathematical expression.'
+          : 'Invalid mathematical expression.',
     };
   }
 }
